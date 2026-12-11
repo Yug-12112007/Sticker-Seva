@@ -1,0 +1,27 @@
+
+{
+    "id": "/index.html",
+    "name": "Sticker Seva Management System",
+    "short_name": "Sticker Seva",
+    "description": "Manage daily sticker Seva and stock transfers.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#f07824",
+    "orientation": "any",
+    "icons": [
+        {
+            "src": "assets/images/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+    "src": "assets/images/icon-512-new.png",
+    "sizes": "512x512",
+    "type": "image/png",
+    "purpose": "any"
+}
+    ]
+}

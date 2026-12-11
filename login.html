@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <title>Sticker Seva | Sticker Donation Management System</title>
+
+    <meta name="description"
+        content="Sticker Seva is a Sticker Donation Management System to manage stickers, daily donations and donation history easily.">
+
+    <meta name="keywords"
+        content="Sticker Seva, Sticker Donation, Donation Management System, Sticker Management">
+
+    <meta name="author" content="Sticker Seva">
+
+    <!-- Google can show this page in search (home page sends visitors here) -->
+    <meta name="robots" content="index, follow">
+    <meta name="google" content="notranslate">
+
+    <!-- Site name for Google and social sharing -->
+    <meta name="application-name" content="Sticker Seva">
+    <meta property="og:site_name" content="Sticker Seva">
+
+    <link rel="canonical"
+        href="https://sticker-donation-system.web.app/login">
+
+    <!-- ICONS -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/images/icon-192.png">
+
+    <!-- CSS + APP -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#f07824">
+
+    <!-- OPEN GRAPH / SOCIAL SHARING -->
+    <meta property="og:type" content="website">
+    <meta property="og:title"
+        content="Sticker Seva | Sticker Donation Management System">
+    <meta property="og:description"
+        content="Manage sticker donations, daily entries and donation history easily with Sticker Seva.">
+    <meta property="og:url"
+        content="https://sticker-donation-system.web.app/login">
+    <meta property="og:image"
+        content="https://sticker-donation-system.web.app/assets/images/icon-192.png">
+
+    <!-- TWITTER IMAGE PREVIEW -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Sticker Seva">
+    <meta name="twitter:description"
+        content="Sticker Donation Management System">
+    <meta name="twitter:image"
+        content="https://sticker-donation-system.web.app/assets/images/icon-192.png">
+
+    <!-- Site name for Google -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Sticker Seva",
+        "alternateName": "Sticker Seva - Sticker Donation Management System",
+        "url": "https://sticker-donation-system.web.app/"
+    }
+    </script>
+
+</head>
+
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <div class="login-image-wrapper">
+                <img
+                    src="assets/images/bhagwan-login.jpg"
+                    alt="Jay Swaminarayan"
+                    class="login-image"
+                >
+            </div>
+
+            <p class="login-mantra">જય સ્વામિનારાયણ</p>
+
+            <h2>Sticker Seva</h2>
+
+            <p class="login-subtitle">Login to your account</p>
+
+            <form id="loginForm">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    inputmode="email"
+                    autocapitalize="off"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+
+                <p id="loginMessage"></p>
+
+            </form>
+
+            <div class="login-footer">
+                ✦ જય સ્વામિનારાયણ ✦
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FIREBASE SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+    <!-- FIREBASE -->
+    <script src="js/firebase.js"></script>
+
+    <!-- POPUPS (replaces browser alert / confirm boxes) -->
+    <script src="js/dialog.js"></script>
+
+    <!-- LOGIN -->
+    <script src="js/login.js"></script>
+
+    <!-- SERVICE WORKER -->
+    <script>
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", function () {
+
+                navigator.serviceWorker.register("./service-worker.js")
+                    .then(function (registration) {
+                        console.log(
+                            "PWA Service Worker Registered:",
+                            registration.scope
+                        );
+                    })
+                    .catch(function (error) {
+                        console.error(
+                            "Service Worker Registration Failed:",
+                            error
+                        );
+                    });
+
+            });
+
+        }
+    </script>
+
+</body>
+</html>

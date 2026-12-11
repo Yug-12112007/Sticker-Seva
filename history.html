@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sticker Donation - History</title>
+    <meta name="description" content="Sticker Donation History">
+
+    <!-- Private page: not for Google. No translate popup (site has English + Gujarati) -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="google" content="notranslate">
+
+    <!-- ICONS -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/images/icon-192.png">
+
+    <!-- CSS + APP -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#f07824">
+</head>
+
+<body>
+
+<!-- PAGE LOADER -->
+<div id="pageLoader" class="page-loader">
+    <div class="loader-content">
+        <div class="loader-image">
+            <img src="assets/images/icon-192.png" alt="Sticker Seva">
+        </div>
+        <h3>જય સ્વામિનારાયણ</h3>
+        <p>Loading Sticker Seva...</p>
+    </div>
+</div>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-image">
+                <img src="assets/images/icon-192.png" alt="Sticker Seva logo">
+            </div>
+            <div>
+                <h2>Sticker<span>Seva</span></h2>
+                <p data-i18n="management">Management System</p>
+                <p class="brand-mantra">જય સ્વામિનારાયણ</p>
+            </div>
+        </div>
+
+        <div class="menu-heading" data-i18n="mainMenu">MAIN MENU</div>
+
+        <nav class="menu">
+
+            <a href="index.html">
+                <span>▦</span>
+                <span data-i18n="dashboard">Dashboard</span>
+            </a>
+
+            <a href="stickers.html">
+                <span>▣</span>
+                <span data-i18n="stickers">Stickers</span>
+            </a>
+
+            <a href="daily-entry.html">
+                <span>＋</span>
+                <span data-i18n="dailyEntry">Daily Entry</span>
+            </a>
+
+            <a href="history.html" class="active">
+                <span>◷</span>
+                <span data-i18n="history">History</span>
+            </a>
+
+            <a href="settings.html">
+                <span>⚙</span>
+                <span data-i18n="settings">Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <div class="help-icon">?</div>
+                <h4 data-i18n="needHelp">Need Help?</h4>
+                <p data-i18n="helpText">
+                    Manage your sticker donations easily.
+                </p>
+            </div>
+
+            <p class="version">Version 1.0.0</p>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div>
+                <h1 data-i18n="dailyHistory">Daily History</h1>
+                <p data-i18n="historyDescription">
+                    View date-wise sticker donation and transfer records
+                </p>
+            </div>
+
+            <div class="header-right">
+
+                <div class="jay-brand">
+                    <span class="jay-brand-symbol">✦</span>
+                    <span>જય સ્વામિનારાયણ</span>
+                </div>
+
+                <select id="languageSelect" aria-label="Select Language">
+                    <option value="en">English</option>
+                    <option value="gu">ગુજરાતી</option>
+                </select>
+
+                <div class="date-box">
+                    <span>◷</span>
+                    <span id="currentDate">Loading...</span>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">A</div>
+                    <div>
+                        <h4 data-i18n="admin">Admin</h4>
+                        <p data-i18n="administrator">Administrator</p>
+                    </div>
+                </div>
+
+                <button id="logoutBtn"
+                    class="logout-btn"
+                    type="button"
+                    data-i18n="logout">
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="content">
+
+            <!-- WELCOME BANNER -->
+            <div class="history-welcome">
+
+                <div>
+                    <span class="history-welcome-label">
+                        DONATION RECORDS
+                    </span>
+
+                    <h2 data-i18n="dailyHistory">
+                        Daily History
+                    </h2>
+
+                    <p data-i18n="historyDescription">
+                        View date-wise sticker donation and transfer records
+                    </p>
+                </div>
+
+                <div class="history-welcome-image">
+                    <img src="assets/images/14.jpeg" alt="Devotional Image">
+                </div>
+
+            </div>
+
+            <section class="content-section">
+
+                <!-- DATE SELECTION -->
+                <div class="history-date-card">
+
+                    <div class="history-date-icon">▦</div>
+
+                    <div class="history-date-content">
+
+                        <label for="historyDate" data-i18n="selectDateHistory">
+                            Select Date:
+                        </label>
+
+                        <input type="date" id="historyDate">
+
+                    </div>
+
+                </div>
+
+                <!-- ALL DATES HISTORY -->
+                <div class="section-header history-section-heading">
+
+                    <div>
+                        <h2 data-i18n="allDatesHistory">
+                            All Dates History
+                        </h2>
+
+                        <p data-i18n="allDatesDescription">
+                            View all saved daily records
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="table-container history-table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th data-i18n="date">Date</th>
+                                <th data-i18n="carDonated">Car Donated</th>
+                                <th data-i18n="homeDonated">Home Donated</th>
+                                <th data-i18n="totalDonated">Total Donated</th>
+                                <th data-i18n="action">Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="allDatesHistoryBody">
+
+                            <tr>
+                                <td colspan="5" data-i18n="loading">
+                                    Loading...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- SUMMARY CARDS -->
+                <div class="history-summary-heading">
+                    <h2 data-i18n="donationSummary">
+                        Donation Summary
+                    </h2>
+                </div>
+
+                <div class="summary-cards history-summary-cards">
+
+                    <div class="summary-card history-summary-card">
+                        <div class="history-summary-icon">🚗</div>
+                        <h3 data-i18n="carDonated">Car Donated</h3>
+                        <h2 id="carTotal">0</h2>
+                    </div>
+
+                    <div class="summary-card history-summary-card">
+                        <div class="history-summary-icon">🏠</div>
+                        <h3 data-i18n="homeDonated">Home Donated</h3>
+                        <h2 id="homeTotal">0</h2>
+                    </div>
+
+                    <div class="summary-card history-summary-card">
+                        <div class="history-summary-icon">✦</div>
+                        <h3 data-i18n="totalDonated">Total Donated</h3>
+                        <h2 id="grandTotal">0</h2>
+                    </div>
+
+                </div>
+
+                <!-- DONATION DETAILS -->
+                <div class="section-header history-section-heading">
+
+                    <div>
+                        <h2 data-i18n="donationDetails">
+                            Donation Details
+                        </h2>
+                    </div>
+
+                </div>
+
+                <div class="table-container history-table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th data-i18n="stickerName">Sticker Name</th>
+                                <th data-i18n="carMorning">Car Morning</th>
+                                <th data-i18n="carExtra">Car Extra</th>
+                                <th data-i18n="carReturned">Car Returned</th>
+                                <th data-i18n="carDonated">Car Donated</th>
+                                <th data-i18n="homeMorning">Home Morning</th>
+                                <th data-i18n="homeExtra">Home Extra</th>
+                                <th data-i18n="homeReturned">Home Returned</th>
+                                <th data-i18n="homeDonated">Home Donated</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTableBody">
+
+                            <tr>
+                                <td colspan="9" data-i18n="loading">
+                                    Loading...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="historyMessage"></p>
+
+                <!-- STOCK TRANSFER HISTORY -->
+                <div class="section-header history-section-heading">
+
+                    <div>
+                        <h2 data-i18n="stockTransferHistory">
+                            Stock Transfer History
+                        </h2>
+
+                        <p data-i18n="stockTransferDescription">
+                            View Car and Home stock transfers for the selected date
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="table-container history-table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th data-i18n="stickerName">Sticker Name</th>
+                                <th data-i18n="from">From</th>
+                                <th data-i18n="to">To</th>
+                                <th data-i18n="quantity">Quantity</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTransferBody">
+
+                            <tr>
+                                <td colspan="4" data-i18n="loadingTransfers">
+                                    Loading transfers...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- HISTORY DEVOTIONAL SECTION -->
+            <div class="history-devotional-section">
+
+                <img src="assets/images/13.jpeg" alt="જય સ્વામિનારાયણ">
+
+                <div>
+                    <h3>જય સ્વામિનારાયણ</h3>
+                    <p>ભગવાનના આશીર્વાદ સદાય આપણી સાથે રહે.</p>
+                </div>
+
+            </div>
+
+            <!-- DEVOTIONAL FOOTER -->
+            <div class="devotional-footer">
+                <span>✦</span>
+                <p>જય સ્વામિનારાયણ</p>
+                <span>✦</span>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- FIREBASE SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<!-- FIREBASE CONFIGURATION -->
+<script src="js/firebase.js"></script>
+
+<!-- AUTHENTICATION CHECK -->
+<script src="js/auth-check.js"></script>
+
+<!-- LANGUAGE (order matters) -->
+<script src="js/language.js"></script>
+<script src="js/extra-translations.js"></script>
+<script src="js/language-switch.js"></script>
+
+<!-- POPUPS (replaces browser alert / confirm boxes) -->
+<script src="js/dialog.js"></script>
+
+<!-- PAGE SCRIPTS -->
+<script src="js/history.js"></script>
+<script src="js/sticker-thumbs.js"></script>
+<script src="js/history-labels.js"></script>
+
+<!-- LOGOUT -->
+<script src="js/logout.js"></script>
+
+<!-- CURRENT DATE -->
+<script>
+
+    const dateElement = document.getElementById("currentDate");
+
+    function updateDate() {
+
+        const lang =
+            localStorage.getItem("stickerDonation_language") || "en";
+
+        dateElement.textContent = new Date().toLocaleDateString(
+            lang === "gu" ? "gu-IN" : "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+    }
+
+    updateDate();
+
+    window.addEventListener("languageChanged", updateDate);
+
+</script>
+
+<!-- SERVICE WORKER -->
+<script>
+
+    if ("serviceWorker" in navigator) {
+
+        window.addEventListener("load", function () {
+
+            navigator.serviceWorker.register("./service-worker.js")
+
+                .then(function (registration) {
+                    console.log(
+                        "PWA Service Worker Registered:",
+                        registration.scope
+                    );
+                })
+
+                .catch(function (error) {
+                    console.error(
+                        "Service Worker Registration Failed:",
+                        error
+                    );
+                });
+
+        });
+
+    }
+
+</script>
+
+<!-- THEME -->
+<script src="js/theme.js"></script>
+
+<!-- HIDE PAGE LOADER -->
+<script>
+    (function () {
+
+        const loader = document.getElementById("pageLoader");
+        let loaderHidden = false;
+
+        function hidePageLoader() {
+
+            if (loaderHidden || !loader) return;
+
+            loaderHidden = true;
+
+            loader.classList.add("hide");
+
+            setTimeout(function () {
+                loader.style.display = "none";
+            }, 400);
+        }
+
+        window.addEventListener("load", hidePageLoader);
+
+        // Safety fallback
+        setTimeout(hidePageLoader, 8000);
+
+    })();
+</script>
+
+<!-- REFRESH BUTTON (installed app only) -->
+<script src="js/app-refresh.js"></script>
+
+</body>
+</html>
